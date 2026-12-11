@@ -93,3 +93,10 @@ custom byte-packed numbers do. The browser version keeps the first occurrence of
 ## License
 
 MIT © 2026 SEN LLC
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/recaman-sequence/
+- 📝 記事: https://qiita.com/sen-ltd/items/a68178e631f8c46a314e
+<!-- /sen-publish:links -->
