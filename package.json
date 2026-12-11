@@ -1,0 +1,22 @@
+{
+  "name": "recaman-sequence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recamán's sequence run to 10^15 terms in the browser-free Node and to 10^12 in the browser: the visited set is kept as intervals and every zigzag run is skipped in O(log n). Published records (OEIS, Chaffin, Wikipedia) rechecked. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "census": "node tools/census.mts",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

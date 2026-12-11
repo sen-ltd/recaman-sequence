@@ -1,0 +1,145 @@
+{
+ "summary": {
+  "N": 800000000000000,
+  "seconds": 86.34,
+  "holds": 14,
+  "consistent": 4,
+  "fails": 0,
+  "open": 1
+ },
+ "checks": [
+  {
+   "id": "A005132",
+   "source": "OEIS A005132 b-file (N. J. A. Sloane, a(0..100000))",
+   "claim": "the first 100,001 terms",
+   "result": "all 100,001 match the textbook loop and the jump engine",
+   "status": "holds"
+  },
+  {
+   "id": "A064289",
+   "source": "OEIS A064289 b-file",
+   "claim": "height (additions − subtractions) of a(0..100083)",
+   "result": "all 100,001 match",
+   "status": "holds"
+  },
+  {
+   "id": "A057167",
+   "source": "OEIS A057167 b-file (B. Chaffin, T. D. Noe), k = 0..20000",
+   "claim": "the index where k first appears",
+   "result": "all 20,001 match; the latest is k = 2406 at n = 394,178,473,633,984",
+   "status": "holds"
+  },
+  {
+   "id": "A064227/8",
+   "source": "OEIS A064227 / A064228",
+   "claim": "values taking a record number of steps to appear: 0, 1, 2, 4, 19, 61, 879, 1355, 2406 at n = 0, 1, 4, 131, 99734, 181653, 328002, 325374625245, 394178473633984",
+   "result": "all 9 reproduced; 2406 at n = 394,178,473,633,984, after which the smallest missing number is 852,655",
+   "status": "holds"
+  },
+  {
+   "id": "A064284",
+   "source": "OEIS A064284",
+   "claim": "number of times k appears, k = 0..99 (a count \"so far\": more appearances are possible)",
+   "result": "all 100 match at n = 800,000,000,000,000 (42, 43, 78, 79 twice, every other k once)",
+   "status": "holds"
+  },
+  {
+   "id": "A064288",
+   "source": "OEIS A064288",
+   "claim": "height of k at its first appearance, k = 0..1353",
+   "result": "all 1,355 match",
+   "status": "holds"
+  },
+  {
+   "id": "A064290/2",
+   "source": "OEIS A064290 / A064292 (b-files by B. Chaffin, heights 0..5116)",
+   "claim": "first term of each height and its index",
+   "result": "heights 0..71 all match (every term with index ≤ 800,000,000,000,000); height 72 comes at n = 1098848892157374",
+   "status": "holds"
+  },
+  {
+   "id": "A064291",
+   "source": "OEIS A064291 b-file",
+   "claim": "record high values, the first 25,001 (up to 80,545,422)",
+   "result": "all 25,001 match",
+   "status": "holds"
+  },
+  {
+   "id": "A393814/5",
+   "source": "OEIS A393814 / A393815 (B. Chaffin, 2026), landings to 10^612",
+   "claim": "the minimum term between consecutive wraparounds of a(n) mod n, and its index",
+   "result": "the first 62 landings all match (every one before n = 800,000,000,000,000); #63 is 21571370 at n = 939455752047148",
+   "status": "holds"
+  },
+  {
+   "id": "A390717",
+   "source": "OEIS A390717 (B. Chaffin; values in A393284)",
+   "claim": "indices where a record number of additions in a row ends",
+   "result": "all 7 terms below n = 800,000,000,000,000 match (1, 2, 3, 115, 30053, 5026075, 101309269024); the next is 2295517504465252",
+   "status": "holds"
+  },
+  {
+   "id": "A392407",
+   "source": "OEIS A392407 (B. Chaffin; values in A393285)",
+   "claim": "indices where a record number of subtractions in a row ends",
+   "result": "all 9 terms below n = 800,000,000,000,000 match (4, 23, 111, 1363, 24408, 17695288, 6824557154, 7725215723631, 7725215723632); the next is 12394845542349305",
+   "status": "holds"
+  },
+  {
+   "id": "A119632",
+   "source": "OEIS A119632 b-file (A. Wilks)",
+   "claim": "lengths of maximal alternating runs of the signs of a(n) − a(n−1), the first 100,000",
+   "result": "all 100,000 match (they cover the first 1,285,815,599 terms); 44,914,182 runs are complete by n = 800,000,000,000,000",
+   "status": "holds"
+  },
+  {
+   "id": "holes",
+   "source": "B. Chaffin, holes below 2³² after 10^612 terms (OEIS A005132 a005132_2.txt)",
+   "claim": "13 numbers ≤ 10⁶ still missing: 852655, 930058, 930557, 964420, 966052, 966727, 969194, 971330, 971626, 971866, 972275, 972827, 976367",
+   "result": "all 13 are missing at n = 800,000,000,000,000 too; we have 221 holes ≤ 10⁶, so 208 more get filled between n = 800,000,000,000,000 and 10^612 (the smallest: 963744, 964419, 964722, 964723)",
+   "status": "consistent"
+  },
+  {
+   "id": "first-13",
+   "source": "OEIS A005132 comment (B. Chaffin, Jan 25 2018)",
+   "claim": "the first 13 missing numbers are 852655, 930058, 930557, 964420, …, 976367",
+   "result": "still the first 13 in his 2026 list; at n = 800,000,000,000,000 they are all missing, but so are 208 other numbers below 976,367 (963744, 964419, …) that fill in later",
+   "status": "consistent"
+  },
+  {
+   "id": "lowest",
+   "source": "B. Chaffin, \"Computing the Recamán sequence\" (2026)",
+   "claim": "after hitting 2406 the lowest the sequence goes is a(899989616955022684) = 963744",
+   "result": "beyond 2⁵³; up to n = 800,000,000,000,000 the lowest landing after 2406 is 1,152,460 at n = 599,819,881,891,735, and 963,744 is still missing — consistent",
+   "status": "consistent"
+  },
+  {
+   "id": "wiki-repeat",
+   "source": "Wikipedia \"Recamán's sequence\"",
+   "claim": "the first repeated term is 42 = a(24) = a(20); another is 43 = a(18) = a(26)",
+   "result": "a(20) = 42, a(24) = 42, a(18) = 43, a(26) = 43; no earlier repeat",
+   "status": "holds"
+  },
+  {
+   "id": "wiki-def",
+   "source": "Wikipedia \"Recamán's sequence\"",
+   "claim": "definition uses a(n−1) − n > 0 where OEIS has ≥ 0; a(n) ≥ 0 and |a(n) − a(n−1)| = n",
+   "result": "the same sequence: the only number the strict version forbids is 0 = a(0), which is never new; both properties hold for n ≤ 2·10⁵",
+   "status": "holds"
+  },
+  {
+   "id": "wiki-852655",
+   "source": "Wikipedia \"Recamán's sequence\"",
+   "claim": "as of 2026, 10^612 terms have been calculated, and 852,655 is the smallest natural number not to appear",
+   "result": "852,655 is the smallest missing number from n = 394,178,473,633,984 (when 2406 fills in) to our end n = 800,000,000,000,000",
+   "status": "consistent"
+  },
+  {
+   "id": "conjecture",
+   "source": "N. J. A. Sloane (1991), OEIS A005132",
+   "claim": "every non-negative integer eventually appears",
+   "result": "open; 221 numbers ≤ 10⁶ are still missing at n = 800,000,000,000,000",
+   "status": "open"
+  }
+ ]
+}

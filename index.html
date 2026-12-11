@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recamán's sequence to 10^14 in the browser: zigzag runs skipped, published records rechecked</title>
+    <meta
+      name="description"
+      content="0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, … Recamán's sequence run to 10^12 terms in about a second in your browser by keeping the visited set as intervals and skipping every zigzag run, and to 9·10^14 in Node. The OEIS records, Chaffin's landings and Wikipedia's statements rechecked."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23e6a26b'%3ER%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Recamán's sequence <span>skipping the zigzags</span></h1>
+        <p class="sub">
+          <b>a(0) = 0</b>. Step n goes <b>back n</b> if that lands on a new non-negative number, otherwise
+          <b>forward n</b>: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, 22, 10, … Sloane conjectured in 1991 that every number
+          shows up eventually; 852,655 still has not after 10<sup>612</sup> terms.
+        </p>
+        <p class="sub" id="lede"></p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>the arcs <span class="dim">— forward steps above the line, backward steps below</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">terms <input id="arcN" type="range" min="10" max="400" step="1" value="66" /></label>
+              <span id="arcNVal" class="mono"></span>
+              <button id="arcPlay" class="primary">Play</button>
+            </div>
+            <canvas id="arcs" width="1280" height="560" aria-label="Recamán arcs"></canvas>
+            <p id="arcNote" class="small dim"></p>
+          </div>
+
+          <h3>run it here <span class="dim">— the interval engine in a Web Worker</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">up to n = <select id="runN"></select></label>
+              <button id="run" class="primary">Run</button>
+            </div>
+            <div id="runOut" class="dim">Pick a size. 10¹² terms take a few seconds: the visited set is a list of intervals, and each zigzag run of millions of terms is one lookup.</div>
+            <div id="runStats" class="stats" hidden></div>
+          </div>
+
+          <h3>when does k first appear?</h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">k <input id="lookK" class="short" value="1355" /></label>
+              <button id="look" class="primary">Look up</button>
+              <button data-k="19">19</button>
+              <button data-k="879">879</button>
+              <button data-k="2406">2406</button>
+              <button data-k="852655">852655</button>
+            </div>
+            <div id="lookOut" class="dim"></div>
+          </div>
+
+          <h3>landings <span class="dim">— the bottom of every downward arc, log–log (index vs value)</span></h3>
+          <div class="panel">
+            <canvas id="land" width="1280" height="420" aria-label="landings"></canvas>
+            <p id="landNote" class="small dim"></p>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>checkpoints <span class="dim">— Node, one thread</span></h3>
+          <div class="panel"><div class="scroll"><table id="cpTable"></table></div></div>
+          <h3>first-appearance records <span class="dim">— A064228 / A064227</span></h3>
+          <div class="panel"><div class="scroll"><table id="recTable"></table></div></div>
+          <h3>published claims <span class="dim">— rechecked</span></h3>
+          <div class="panel"><div id="checks" class="scroll"></div></div>
+        </div>
+      </div>
+
+      <footer>
+        Source, engine and data:
+        <a href="https://github.com/sen-ltd/recaman-sequence">github.com/sen-ltd/recaman-sequence</a> · MIT · SEN LLC
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
